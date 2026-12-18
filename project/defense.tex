@@ -1,0 +1,102 @@
+% !TeX program = xelatex
+\documentclass[aspectratio=169,12pt]{beamer}
+\usepackage{fontspec,polyglossia,booktabs}
+\setdefaultlanguage{russian}
+\IfFontExistsTF{Arial}{\setsansfont[Script=Cyrillic]{Arial}}{\setsansfont[Script=Cyrillic]{CMU Sans Serif}}
+\IfFontExistsTF{Courier New}{\newfontfamily\cyrillicfonttt[Script=Cyrillic]{Courier New}}{\newfontfamily\cyrillicfonttt[Script=Cyrillic]{CMU Typewriter Text}}
+\definecolor{ink}{HTML}{183042}
+\definecolor{accent}{HTML}{12676D}
+\definecolor{muted}{HTML}{526472}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{frametitle}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=accent}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=10mm,text margin right=10mm}
+\newcommand{\source}[1]{\par\vfill{\scriptsize\color{muted}#1\hfill\insertframenumber}\par}
+\begin{document}
+\begin{frame}[plain]
+\vspace{7mm}
+{\small\color{accent}ЭКОНОМЕТРИКА\par}
+\vspace{4mm}
+{\Huge\bfseries Монетарные шоки ФРС\\и кривая доходности США\par}
+\vspace{5mm}
+{\large Владислав Бурмистров\par}
+\smallskip
+{\small\color{muted}\textit{Декабрь 2026}\par}
+\end{frame}
+
+\begin{frame}[t]{Двухлетняя доходность реагирует сильнее}
+\vspace{2mm}
+Реакция на шок, при котором годовая OIS (overnight indexed swap, своп на ставку овернайт) растёт на 10 б.п.
+
+\vspace{5mm}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Реакция, б.п. & МНК & 2МНК\\
+\midrule
+Доходность, 2 года & 13,2 & 16,7\\
+Доходность, 10 лет & 5,3 & 7,8\\
+Спред «10 лет минус 2 года» & $-8{,}0$ & $-8{,}9$\\
+\bottomrule
+\end{tabular}
+
+\vspace{5mm}
+\textbf{Кривая уплощается.} Спред сужается на 8,9 б.п.\\
+95\%-й интервал для сужения составляет 7,1–10,8 б.п.
+\source{104 плановых заседания ФРС, 2011–2024. 30 минут вокруг заявления}
+\end{frame}
+
+\begin{frame}[t]{Зачем нужен двухшаговый МНК}
+\vspace{3mm}
+Заявление ФРС сообщает и решение по ставке, и оценку экономики. Обе новости могут одновременно сдвинуть OIS и доходности. Отсюда эндогенность OIS в простой регрессии.
+
+\vspace{4mm}
+\textbf{Первый шаг.} Выделяю часть движения OIS, связанную с монетарным сюрпризом Jarociński и Karadi (\texttt{MP\_pm}).
+
+\medskip
+\textbf{Второй шаг.} По этой части оцениваю реакцию доходностей и спреда.
+
+\medskip
+Робастная статистика первой стадии \(t^2=59{,}6\). Тест эндогенности для двухлетней доходности даёт \(p<0{,}001\) при валидном инструменте.
+\source{Jarociński и Karadi (2020), обновлённый ряд монетарных сюрпризов}
+\end{frame}
+
+\begin{frame}[t]{Спред двигался ещё до объявления}
+\vspace{3mm}
+Движение спреда за предыдущий торговый день связано с сюрпризом ФРС (\(r=0{,}25\), \(p=0{,}035\)). Это повод проверить экзогенность инструмента.
+
+\vspace{4mm}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Спецификация & Сужение, б.п.\\
+\midrule
+Основная & 8,94\\
+С контролем движения спреда до заседания & 8,68\\
+\bottomrule
+\end{tabular}
+
+\vspace{4mm}
+Условие исключения касается другого вопроса: может ли сюрприз влиять на доходности через канал помимо OIS? Корреляция с прошлым движением этого не устанавливает. Близость оценок после контроля показывает устойчивость к этому контролю.
+\source{Основная выборка, 104 заседания. Дневные ряды FRED DGS2 и DGS10}
+\end{frame}
+
+\begin{frame}[t]{Сужение сохраняется при смене инструмента}
+\vspace{3mm}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Инструмент на тех же 97 заседаниях & Сужение, б.п.\\
+\midrule
+Jarociński и Karadi, \texttt{MP\_pm} & 9,00\\
+Bauer и Swanson, \texttt{MPS\_ORTH} & 10,08\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\texttt{MPS\_ORTH} — фьючерсный сюрприз с поправкой на данные, доступные рынку до заявления.
+
+\vspace{4mm}
+\textbf{Итог.} После сюрприза ужесточения спред сужается примерно на 9 б.п. при нормировке на рост OIS на 10 б.п. Для причинного вывода о самой OIS нужно условие исключения.
+\source{Bauer и Swanson, Monetary Policy Surprises, лист FOMC (update 2023)}
+\end{frame}
+\end{document}
