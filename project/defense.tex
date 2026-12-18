@@ -1,6 +1,6 @@
 % !TeX program = xelatex
 \documentclass[aspectratio=169,12pt]{beamer}
-\usepackage{fontspec,polyglossia,booktabs}
+\usepackage{fontspec,polyglossia,booktabs,tikz}
 \setdefaultlanguage{russian}
 \IfFontExistsTF{Arial}{\setsansfont[Script=Cyrillic]{Arial}}{\setsansfont[Script=Cyrillic]{CMU Sans Serif}}
 \IfFontExistsTF{Courier New}{\newfontfamily\cyrillicfonttt[Script=Cyrillic]{Courier New}}{\newfontfamily\cyrillicfonttt[Script=Cyrillic]{CMU Typewriter Text}}
@@ -30,18 +30,31 @@
 \vspace{2mm}
 Реакция на шок, при котором годовая OIS (overnight indexed swap, своп на ставку овернайт) растёт на 10 б.п.
 
-\vspace{5mm}
-\begin{tabular}{@{}lrr@{}}
-\toprule
-Реакция, б.п. & МНК & 2МНК\\
-\midrule
-Доходность, 2 года & 13,2 & 16,7\\
-Доходность, 10 лет & 5,3 & 7,8\\
-Спред «10 лет минус 2 года» & $-8{,}0$ & $-8{,}9$\\
-\bottomrule
-\end{tabular}
-
-\vspace{5mm}
+\begin{center}
+\begin{tikzpicture}[x=.40cm,y=.82cm,font=\small]
+ \draw[muted!55] (0,.48)--(22,.48);
+ \foreach \x in {0,5,10,15,20} {
+   \draw[muted!22] (\x,.48)--(\x,2.85);
+   \node[below,text=muted] at (\x,.46) {\x};
+ }
+ \foreach \y/\name/\a/\b/\c/\ols/\ivlabel/\olslabel in {
+   2.25/2 года/12.94/16.72/20.50/13.23/16{,}7/13{,}2,
+   1.27/10 лет/4.39/7.78/11.16/5.27/7{,}8/5{,}3} {
+   \node[left,text=ink] at (-.25,\y) {\name};
+   \draw[accent,very thick] (\a,\y+.12)--(\c,\y+.12);
+   \draw[accent] (\a,\y+.04)--(\a,\y+.20) (\c,\y+.04)--(\c,\y+.20);
+   \fill[accent] (\b,\y+.12) circle (2.65pt);
+   \node[above,text=accent] at (\b,\y+.14) {\(\ivlabel\)};
+   \draw[muted,thick] (\ols,\y-.18) circle (2.35pt);
+   \node[below,text=muted] at (\ols,\y-.21) {\(\olslabel\)};
+ }
+ \fill[accent] (3.4,3.24) circle (2.65pt);
+ \node[right,text=ink] at (3.7,3.24) {2МНК и 95\% ДИ};
+ \draw[muted,thick] (13.7,3.24) circle (2.35pt);
+ \node[right,text=ink] at (14.0,3.24) {МНК};
+ \node[below,text=muted] at (22,.46) {б.п.};
+\end{tikzpicture}
+\end{center}
 \textbf{Кривая уплощается.} Спред сужается на 8,9 б.п.\\
 95\%-й интервал для сужения составляет 7,1–10,8 б.п.
 \source{104 плановых заседания ФРС, 2011–2024. 30 минут вокруг заявления}
