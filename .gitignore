@@ -1,1 +1,7 @@
 ChatExport_Эконометрика 412/
+.DS_Store
+/project/report.pdf
+/project/*.aux
+/project/*.log
+/project/*.out
+/project/*.synctex.gz
